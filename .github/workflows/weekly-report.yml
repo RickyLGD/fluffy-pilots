@@ -14,7 +14,9 @@ name: Weekly report
 
 on:
   schedule:
-    - cron: "0 13 * * 1"  # Mondays, 13:00 UTC (8 AM New York in winter)
+    # Mondays 12:17 UTC (7:17 AM New York in winter). GitHub starts busy on-the-hour schedules
+    # many hours late, so this uses an odd minute and starts a little early.
+    - cron: "17 12 * * 1"
   workflow_dispatch:
 
 permissions:
