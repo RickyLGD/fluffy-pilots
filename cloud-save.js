@@ -60,6 +60,10 @@ function create(kit) {
     function report(next) { state = next; kit.notify(next); }
     function key(kind, id) { return PREFIX + kind + "_" + id; }
     function usable() { return user && kit.ready() && !reload; }
+    // A cloud save can name things the game has since removed (a pet taken out). The game
+    // drops them on loading, so they are dropped here too; otherwise merging adds them back
+    // after every load and the page asks to reload forever.
+    function fit(snapshot) { return snapshot && kit.clean ? kit.clean(snapshot) : snapshot; }
     function attach(id) {
         if (user === id) return;
         user = id; epoch += 1; consent = false;
@@ -84,7 +88,8 @@ function create(kit) {
     function acknowledge(id, result, before, activeEpoch) {
         if (activeEpoch !== epoch || user !== id) return;
         if (!valid(result.snapshot) || !(result.revision > 0)) throw new Error("Invalid cloud reply");
-        var now = kit.snapshot(), combined = same(before, now) ? clone(result.snapshot) : merge(before, now, result.snapshot);
+        var saved = fit(result.snapshot);
+        var now = kit.snapshot(), combined = same(before, now) ? clone(saved) : merge(before, now, saved);
         // Keep a recovery copy for this account before applying any downloaded progress.
         write(key("recovery", id), now);
         var oldBase = localStorage.getItem(key("base", id)), oldOwner = localStorage.getItem(OWNER);
@@ -139,8 +144,9 @@ function create(kit) {
                     var snapshot = now;
                     if (remote && remote.snapshot) {
                         if (!valid(remote.snapshot)) throw new Error("Invalid cloud save");
-                        if (!owner && !kit.hadProgress()) snapshot = remote.snapshot; // Fresh devices do not add another starter gift.
-                        else snapshot = merge(baseline && baseline.snapshot, now, remote.snapshot);
+                        var cloudSave = fit(remote.snapshot);
+                        if (!owner && !kit.hadProgress()) snapshot = cloudSave; // Fresh devices do not add another starter gift.
+                        else snapshot = merge(baseline && fit(baseline.snapshot), now, cloudSave);
                         if (owner === id && same(snapshot, remote.snapshot) && !source) {
                             acknowledge(id, {snapshot: remote.snapshot, revision: remote.revision}, now, activeEpoch);
                             return;

@@ -270,6 +270,7 @@ if (window.flightFriendsCloud) {
         ready: function () { return !!(window.flightFriends && window.flightFriends.accountProgressReady()); },
         snapshot: function () { return window.flightFriends.accountSnapshot(); },
         apply: function (snapshot) { window.flightFriends.applyAccountSnapshot(snapshot); },
+        clean: function (snapshot) { return window.flightFriends.cleanAccountSnapshot(snapshot); },
         hadProgress: function () { return window.flightFriendsStartedEmpty === false; },
         original: function () {
             var backup = localStorage.getItem("flight_friends_pre_account_backup");
