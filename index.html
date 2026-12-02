@@ -332,7 +332,7 @@
             page_language: document.documentElement.lang === "en" ? "en" : "zh",
             // Which published build this visitor is running, so two versions can be compared.
             // The build writes it in here, because this runs before the page sets GAME_VERSION.
-            game_version: "78b22825196c",
+            game_version: "fc05f0cf5c95",
             $process_person_profile: false
         };
         for (var name in details) properties[name] = details[name];
@@ -502,7 +502,7 @@
     </div>
     <div class="app-toast" id="app-move-done" hidden><span class="zh">搬好了！</span><span class="en">All moved in!</span></div>
 
-    <script>window.GAME_VERSION = "78b22825196c";</script>
+    <script>window.GAME_VERSION = "fc05f0cf5c95";</script>
     <script>
     try {
         window.flightFriendsOriginalSave = {};
@@ -535,7 +535,7 @@
         if (!window.flightFriends) gameScriptFailed(true);
     }, 15000);
     </script>
-    <script src="game.js?v=16c3eec1c6" onerror="gameScriptFailed()"></script>
+    <script src="game.js?v=2ebb0e0398" onerror="gameScriptFailed()"></script>
     <script defer src="cloud-save.js?v=38d71fdccc"></script>
     <script defer src="account.js?v=cf94ddc4d2"></script>
 </body>
